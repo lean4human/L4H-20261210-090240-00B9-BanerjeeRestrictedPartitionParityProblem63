@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090240-00B9-BanerjeeRestrictedPartitionParityProblem63",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite set $S$ of forbidden part sizes, let $p_o^S(n)$ and $p_e^S(n)$ count partitions of $n$ avoiding all sizes in $S$ that have a strict majority of odd and even parts, respectively.\n\nShow that for every integer $k>2$ there is a common nonnegative integer cutoff $N$ such that for every integer $n>N$,\n$$p_o^{\\{k\\}}(n)>p_e^{\\{k\\}}(n),\\qquad p_e^{\\{1,k\\}}(n)>p_o^{\\{1,k\\}}(n).$$\n\nWrite $N(k)$ for the least such cutoff. Prove that $N(k)=7$ for all sufficiently large $k$, giving the asymptotic behavior asked for in Problem 6.3.",
+          "title": "Banerjee et al., Problem 6.3 on parity bias in restricted partitions",
+          "value": "The problem identifies how also forbidding the part 1 changes the eventual majority among partitions avoiding a size greater than 2. The least common cutoff records when both strict comparisons hold at every larger weight."
+        },
+        "zh": {
+          "statement": "设 $S$ 为有限的禁用部件大小集合。记 $p_o^S(n)$ 与 $p_e^S(n)$ 分别为不含 $S$ 中任何大小的部件、且奇数部件严格占多数与偶数部件严格占多数的 $n$ 的分拆数。\n\n证明对每个整数 $k>2$，都存在非负整数共同阈值 $N$，使得对每个整数 $n>N$，\n$$p_o^{\\{k\\}}(n)>p_e^{\\{k\\}}(n),\\qquad p_e^{\\{1,k\\}}(n)>p_o^{\\{1,k\\}}(n).$$\n\n记 $N(k)$ 为满足上述条件的最小阈值。证明当 $k$ 充分大时，$N(k)=7$，从而给出问题 6.3 所询问的阈值渐近行为。",
+          "title": "Banerjee 等人的问题 6.3（受限分拆的奇偶偏差）",
+          "value": "本题刻画在禁用某个大于 2 的部件后，再禁用部件 1 如何改变充分大权重处占多数的奇偶类型。最小共同阈值确定从何处起，两条严格不等式在每个更大权重处都成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Koustav Banerjee",
+          "Sreerupa Bhattacharjee",
+          "Manosij Ghosh Dastidar",
+          "Pankaj Jyoti Mahanta",
+          "Manjil P. Saikia"
+        ],
+        "locator": "§6, p. 17 (printed and PDF), Problem 6.3 and the immediately following sentence on the asymptotics of the threshold.",
+        "path": "README.md",
+        "prior_credit": "Banerjee, Bhattacharjee, Ghosh Dastidar, Mahanta, and Saikia pose both eventual inequalities and ask about the threshold. TrureTuring's written proof establishes both signs for all sufficiently large weights uniformly in the forbidden size and shows that the least common cutoff is 7 for sufficiently large forbidden sizes. The dossier records finiteChecks for specific finite evaluations.\n\nBanerjee、Bhattacharjee、Ghosh Dastidar、Mahanta 与 Saikia 提出两条最终不等式及阈值问题。TrureTuring 的书面证明给出对禁用大小一致成立的充分大权重范围，并证明当禁用大小充分大时，最小共同阈值等于 7。档案中的 finiteChecks 核实若干具体算例。",
+        "revision": "e5fcca21f97346374dcdf62a0664ef70f85d0699",
+        "sha256": "c6cc5810e1b4f6c8a5182772992dd7696d08dbf7bb5623491027e43085820cce"
+      },
+      "state": "preparing",
+      "target_digest": "10480a303ebafb52a10e2f8e3d935fd4e4c39c5a7c5a8f9cda917cc34be96486"
+    }
+  }
 }
