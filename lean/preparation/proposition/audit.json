@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At weight zero the empty partition has equal parity counts and contributes to neither strict class.",
+      "clause": "partitions-with-multiplicity",
+      "conclusion": "Cardinality counts each qualifying partition once and each occurrence contributes separately to its parity tally.",
+      "definitions": "A natural partition stores positive parts as a multiset with sum equal to the indexed weight. Multiset filter cardinality counts every occurrence of a part.",
+      "dependencies": "The source defines partitions and multiplicity on pages one and two. Lean uses the Mathlib natural partition and multiset cardinality.",
+      "hypotheses": "Each part is positive and the parts sum to the selected nonnegative weight. Repeated sizes are permitted by the original partition convention.",
+      "nonvacuity": "Partitions of a given weight form a finite population because every positive part size and the number of parts are bounded by that weight.",
+      "quantifiers": "For each natural weight the counted objects range over all partitions of that exact weight.",
+      "scope_and_credit": "The partition convention comes from the five paper authors. The frozen count represents ordinary partitions, which permits repeated parts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal multiplicities of odd and even parts give a tie and fail both strict comparisons in the count definition.",
+      "clause": "restricted-parity-counts",
+      "conclusion": "The parity-one count is the paper’s odd-majority cardinality. The parity-zero count is its even-majority cardinality.",
+      "definitions": "The forbidden sizes are a finite set. Modulo two gives zero for even sizes and one for odd sizes, and the two filters count complementary parities.",
+      "dependencies": "Definitions One Point One and One Point Two and the forbidden-set convention before Theorem One Point Six supply the classification and its cardinalities.",
+      "hypotheses": "A counted partition avoids every forbidden size and gives the selected parity a strict majority among its parts.",
+      "nonvacuity": "The filtered multiset cardinalities implement an actual strict comparison, and cardinality of a subtype is finite because its partition type is finite.",
+      "quantifiers": "Each weight, forbidden set and parity determines its own cardinality. The ban applies to every part of the partition.",
+      "scope_and_credit": "The definitions belong to the external paper. Its application here uses the forbidden size alone and the set consisting of one and that size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size two is excluded from the original question. A weight equal to the cutoff is outside the comparison range because the bound is strict.",
+      "clause": "common-cutoff-and-strict-directions",
+      "conclusion": "Forbidding the selected size alone puts the even count below the odd count. Forbidding one as well puts the odd count below the even count.",
+      "definitions": "The cutoff set consists of natural thresholds at which both strict comparisons hold for every weight above the threshold.",
+      "dependencies": "The two comparisons use the majority-count definition and the cardinality conventions immediately before Theorem One Point Six.",
+      "hypotheses": "The selected size exceeds two. Each comparison uses the same natural weight strictly greater than the common cutoff.",
+      "nonvacuity": "Every natural threshold has arbitrarily large natural weights above it. A member must therefore satisfy simultaneous comparisons on an infinite tail.",
+      "quantifiers": "For each natural forbidden size greater than two, the set of cutoffs must have a member. The chosen member must satisfy both comparisons at every greater natural weight.",
+      "scope_and_credit": "Both directions and their common threshold are the five authors’ external Problem Six Point Three on page seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value seven requires both comparisons at every weight at least eight. The dossier exhibits a tie at weight seven in the population forbidding one for large forbidden sizes, which rules out smaller cutoffs.",
+      "clause": "eventual-least-cutoff",
+      "conclusion": "Seven belongs to every such cutoff set and is at most each other member. This gives eventual equality of the least threshold with seven.",
+      "definitions": "The threshold is interpreted canonically as the least member of the nonempty set of common natural cutoffs. Being least requires membership and comparison to every cutoff.",
+      "dependencies": "The Lean clause depends on the identical cutoff set and the order on natural numbers. The written justification for the value is the dossier section on the limiting probabilities and least integer threshold.",
+      "hypotheses": "The sufficiently large sizes are all at least the common outer bound, which itself is greater than two. Each uses the same cutoff predicate as the original two inequalities.",
+      "nonvacuity": "Membership supplies the full weight-tail obligation and leastness rules out every smaller natural threshold. There are unboundedly many sizes above any natural bound.",
+      "quantifiers": "There is one natural bound greater than two such that every natural forbidden size at or above that bound has the stated least cutoff.",
+      "scope_and_credit": "The original authors ask how the threshold behaves asymptotically. Trureturing supplies the concrete answer that the least threshold stabilizes at seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "585b81057d08eddc4eaff450cded037f0ff59544c33628248f97a2ae92769a9a",
+  "repository": "lean4human/L4H-20261210-090240-00B9-BanerjeeRestrictedPartitionParityProblem63",
+  "reviewer_operation": "site-review-2jI33z1XlL0YCd-x2yAxOGGJB0TlndH6yukKu1i-7TI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is the external five-author paper, arXiv 2111.10590 version two. Pages one and two specify ordinary partitions, parity majorities and the forbidden-set counts. Page seventeen of section six states both strict signs for every selected size above two and asks immediately afterwards for the threshold asymptotically. The frozen target includes both signs with one common cutoff and makes the follow-up precise via the least natural cutoff. The value seven is the answer supplied by the Trureturing dossier. Problem Six Point One asks two separate inequalities about distinct partitions without ones.",
+  "source_digest": "c6cc5810e1b4f6c8a5182772992dd7696d08dbf7bb5623491027e43085820cce",
+  "target_id": "proposition"
+}

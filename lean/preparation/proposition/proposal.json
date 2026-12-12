@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A partition of a nonnegative integer $n$ is a multiset of positive integers summing to $n$. Each copy of a part contributes to its parity count. A partition with equally many odd and even parts counts toward neither strict majority.",
+      "id": "partitions-with-multiplicity",
+      "lean_fragment": "Nat.card {p : Nat.Partition n //\n    (∀ a ∈ p.parts, a ∉ forbidden) ∧\n    (p.parts.filter (fun a => a % 2 ≠ parity)).card <\n      (p.parts.filter (fun a => a % 2 = parity)).card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite set $S$ of forbidden part sizes, let $p_o^S(n)$ and $p_e^S(n)$ count partitions of $n$ avoiding all sizes in $S$ that have a strict majority of odd and even parts, respectively.",
+      "id": "restricted-parity-counts",
+      "lean_fragment": "Nat.card {p : Nat.Partition n //\n    (∀ a ∈ p.parts, a ∉ forbidden) ∧\n    (p.parts.filter (fun a => a % 2 ≠ parity)).card <\n      (p.parts.filter (fun a => a % 2 = parity)).card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every integer $k>2$ there is a common nonnegative integer cutoff $N$ such that for every integer $n>N$,\n$$p_o^{\\{k\\}}(n)>p_e^{\\{k\\}}(n),\\qquad p_e^{\\{1,k\\}}(n)>p_o^{\\{1,k\\}}(n).$$",
+      "id": "common-cutoff-and-strict-directions",
+      "lean_fragment": "{N | ∀ n : ℕ, N < n →\n    banerjee603MajorityCount 0 {k} n < banerjee603MajorityCount 1 {k} n ∧\n    banerjee603MajorityCount 1 {1, k} n < banerjee603MajorityCount 0 {1, k} n}\n\n/-- Problem 6.3 and the eventual value of the least common cutoff. -/\ndef wishpool_target_prop : Prop :=\n  (∀ k : ℕ, 2 < k → (banerjee603Cutoffs k).Nonempty)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N(k)$ for the least such cutoff. Prove that $N(k)=7$ for all sufficiently large $k$, giving the asymptotic behavior asked for in Problem 6.3.",
+      "id": "eventual-least-cutoff",
+      "lean_fragment": "(∃ K : ℕ, 2 < K ∧ ∀ k : ℕ, K ≤ k → IsLeast (banerjee603Cutoffs k) 7)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e5fcca21f97346374dcdf62a0664ef70f85d0699",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts ordinary partitions with part multiplicity, asks for one common cutoff for each forbidden size greater than two, and gives the eventual value of the least common cutoff as seven.",
+      "credit": "Koustav Banerjee, Sreerupa Bhattacharjee, Manosij Ghosh Dastidar, Pankaj Jyoti Mahanta, and Manjil P. Saikia proposed both inequalities and asked about the threshold. Trureturing supplied the written solution for both signs and the eventual least cutoff.",
+      "motivation": "Forbidding one in addition to a chosen part size changes which parity of parts has the larger strict-majority class at large weights. The least common threshold measures the onset of both comparisons.",
+      "statement": "For a finite set $S$ of forbidden part sizes, let $p_o^S(n)$ and $p_e^S(n)$ count partitions of $n$ avoiding all sizes in $S$ that have a strict majority of odd and even parts, respectively.\n\nShow that for every integer $k>2$ there is a common nonnegative integer cutoff $N$ such that for every integer $n>N$,\n$$p_o^{\\{k\\}}(n)>p_e^{\\{k\\}}(n),\\qquad p_e^{\\{1,k\\}}(n)>p_o^{\\{1,k\\}}(n).$$\n\nWrite $N(k)$ for the least such cutoff. Prove that $N(k)=7$ for all sufficiently large $k$, giving the asymptotic behavior asked for in Problem 6.3.",
+      "title": "Banerjee et al., Problem 6.3 on parity bias in restricted partitions"
+    },
+    "zh": {
+      "contribution": "Lean 目标按重数统计普通分拆的部件，要求每个大于二的禁用大小都有一个共同阈值，并给出最小共同阈值最终稳定在七的结论。",
+      "credit": "Koustav Banerjee、Sreerupa Bhattacharjee、Manosij Ghosh Dastidar、Pankaj Jyoti Mahanta 和 Manjil P. Saikia 提出两条不等式并追问阈值。Trureturing 给出书面解答，确定两条不等式的方向及最小共同阈值的最终取值。",
+      "motivation": "在禁用某个部件大小之后，再禁用部件一会改变大权重处哪一类严格多数分拆的数量较大。最小共同阈值刻画两条比较从何处起同时成立。",
+      "statement": "设 $S$ 为有限的禁用部件大小集合。记 $p_o^S(n)$ 与 $p_e^S(n)$ 分别为不含 $S$ 中任何大小的部件、且奇数部件严格占多数与偶数部件严格占多数的 $n$ 的分拆数。\n\n证明对每个整数 $k>2$，都存在非负整数共同阈值 $N$，使得对每个整数 $n>N$，\n$$p_o^{\\{k\\}}(n)>p_e^{\\{k\\}}(n),\\qquad p_e^{\\{1,k\\}}(n)>p_o^{\\{1,k\\}}(n).$$\n\n记 $N(k)$ 为满足上述条件的最小阈值。证明当 $k$ 充分大时，$N(k)=7$，从而给出问题 6.3 所询问的阈值渐近行为。",
+      "title": "Banerjee 等人的问题 6.3（受限分拆的奇偶偏差）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090240-00B9-BanerjeeRestrictedPartitionParityProblem63",
+  "review_scope": {
+    "boundary_cases": "Ties contribute to neither count. Size two is outside the quantified range, the cutoff test uses strictly larger weights, and eventual leastness includes the lower-bound obligation for seven.",
+    "correspondence": {
+      "conclusion": "The odd-majority class is larger with just the selected size forbidden, and the even-majority class is larger when one is also forbidden. The least common cutoff eventually equals seven.",
+      "correspondence": "The Lean count uses the cardinality of a filtered natural partition subtype. Nonemptiness gives a cutoff for each allowed size, and the least-member clause gives the eventual value.",
+      "definitions": "The original definitions on pages one and two count odd and even parts with multiplicity and classify them by strict majority. Restriction means that each part avoids the forbidden set.",
+      "hypotheses": "All weights and forbidden sizes are natural. Each selected size is greater than two, and both comparisons apply to every weight strictly above the same cutoff.",
+      "reviewer": "site-review-2jI33z1XlL0YCd-x2yAxOGGJB0TlndH6yukKu1i-7TI",
+      "scope": "The target covers Problem Six Point Three and its immediately following asymptotic question. The value seven is the Trureturing answer to that follow-up. Problem Six Point One concerns distinct partitions and has separate parity ranges.",
+      "source_statement": "Page seventeen of the March 2022 arXiv version asks for both eventual strict inequalities for each forbidden size greater than two and then asks about the threshold asymptotically."
+    },
+    "dependencies": "The target uses Mathlib partition and finite cardinality definitions. The original paper supplies the counting conventions. The Trureturing dossier supplies the written asymptotic answer and separate finite calculations.",
+    "domains": "The natural partition type indexes nonnegative weights and has a multiset of positive part sizes. The counts and cutoffs are natural numbers and forbidden sizes form a finite set.",
+    "nonvacuity": "Each cutoff is tested at all greater natural weights, and arbitrarily large forbidden sizes occur. Leastness entails a functioning cutoff as well as minimality.",
+    "preparer": "site-publication-e5fcca21f97346374dcdf62a0664ef70f85d0699",
+    "reviewer": "site-review-2jI33z1XlL0YCd-x2yAxOGGJB0TlndH6yukKu1i-7TI",
+    "source_sha256": "c6cc5810e1b4f6c8a5182772992dd7696d08dbf7bb5623491027e43085820cce",
+    "target_digest": "10480a303ebafb52a10e2f8e3d935fd4e4c39c5a7c5a8f9cda917cc34be96486"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Koustav Banerjee",
+      "Sreerupa Bhattacharjee",
+      "Manosij Ghosh Dastidar",
+      "Pankaj Jyoti Mahanta",
+      "Manjil P. Saikia"
+    ],
+    "locator": "§6, p. 17 (printed and PDF), Problem 6.3 and the immediately following sentence on the asymptotics of the threshold.",
+    "path": "README.md",
+    "prior_credit": "Banerjee, Bhattacharjee, Ghosh Dastidar, Mahanta, and Saikia pose both eventual inequalities and ask about the threshold. TrureTuring's written proof establishes both signs for all sufficiently large weights uniformly in the forbidden size and shows that the least common cutoff is 7 for sufficiently large forbidden sizes. The dossier records finiteChecks for specific finite evaluations.\n\nBanerjee、Bhattacharjee、Ghosh Dastidar、Mahanta 与 Saikia 提出两条最终不等式及阈值问题。TrureTuring 的书面证明给出对禁用大小一致成立的充分大权重范围，并证明当禁用大小充分大时，最小共同阈值等于 7。档案中的 finiteChecks 核实若干具体算例。",
+    "revision": "e5fcca21f97346374dcdf62a0664ef70f85d0699",
+    "sha256": "c6cc5810e1b4f6c8a5182772992dd7696d08dbf7bb5623491027e43085820cce"
+  },
+  "source_digest": "c6cc5810e1b4f6c8a5182772992dd7696d08dbf7bb5623491027e43085820cce",
+  "sources": {
+    "README.md": {
+      "sha256": "c6cc5810e1b4f6c8a5182772992dd7696d08dbf7bb5623491027e43085820cce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Count partitions whose parts avoid the forbidden sizes and have a strict\nmajority of parts of the specified parity. Parity 0 is even and parity 1 is odd. -/\nnoncomputable def banerjee603MajorityCount (parity : ℕ) (forbidden : Finset ℕ)\n    (n : ℕ) : ℕ :=\n  Nat.card {p : Nat.Partition n //\n    (∀ a ∈ p.parts, a ∉ forbidden) ∧\n    (p.parts.filter (fun a => a % 2 ≠ parity)).card <\n      (p.parts.filter (fun a => a % 2 = parity)).card}\n\n/-- A common cutoff requires both strict inequalities at every weight above it. -/\ndef banerjee603Cutoffs (k : ℕ) : Set ℕ :=\n  {N | ∀ n : ℕ, N < n →\n    banerjee603MajorityCount 0 {k} n < banerjee603MajorityCount 1 {k} n ∧\n    banerjee603MajorityCount 1 {1, k} n < banerjee603MajorityCount 0 {1, k} n}\n\n/-- Problem 6.3 and the eventual value of the least common cutoff. -/\ndef wishpool_target_prop : Prop :=\n  (∀ k : ℕ, 2 < k → (banerjee603Cutoffs k).Nonempty) ∧\n  (∃ K : ℕ, 2 < K ∧ ∀ k : ℕ, K ≤ k → IsLeast (banerjee603Cutoffs k) 7)\n",
+    "state": "preparing",
+    "target_digest": "10480a303ebafb52a10e2f8e3d935fd4e4c39c5a7c5a8f9cda917cc34be96486"
+  },
+  "target_id": "proposition"
+}
