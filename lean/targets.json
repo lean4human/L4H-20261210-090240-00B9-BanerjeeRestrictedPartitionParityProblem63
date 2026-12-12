@@ -24,6 +24,30 @@
           "value": "本题刻画在禁用某个大于 2 的部件后，再禁用部件 1 如何改变充分大权重处占多数的奇偶类型。最小共同阈值确定从何处起，两条严格不等式在每个更大权重处都成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Ties contribute to neither count. Size two is outside the quantified range, the cutoff test uses strictly larger weights, and eventual leastness includes the lower-bound obligation for seven.",
+        "correspondence": {
+          "conclusion": "The odd-majority class is larger with just the selected size forbidden, and the even-majority class is larger when one is also forbidden. The least common cutoff eventually equals seven.",
+          "correspondence": "The Lean count uses the cardinality of a filtered natural partition subtype. Nonemptiness gives a cutoff for each allowed size, and the least-member clause gives the eventual value.",
+          "definitions": "The original definitions on pages one and two count odd and even parts with multiplicity and classify them by strict majority. Restriction means that each part avoids the forbidden set.",
+          "hypotheses": "All weights and forbidden sizes are natural. Each selected size is greater than two, and both comparisons apply to every weight strictly above the same cutoff.",
+          "reviewer": "site-review-2jI33z1XlL0YCd-x2yAxOGGJB0TlndH6yukKu1i-7TI",
+          "scope": "The target covers Problem Six Point Three and its immediately following asymptotic question. The value seven is the Trureturing answer to that follow-up. Problem Six Point One concerns distinct partitions and has separate parity ranges.",
+          "source_statement": "Page seventeen of the March 2022 arXiv version asks for both eventual strict inequalities for each forbidden size greater than two and then asks about the threshold asymptotically."
+        },
+        "dependencies": "The target uses Mathlib partition and finite cardinality definitions. The original paper supplies the counting conventions. The Trureturing dossier supplies the written asymptotic answer and separate finite calculations.",
+        "domains": "The natural partition type indexes nonnegative weights and has a multiset of positive part sizes. The counts and cutoffs are natural numbers and forbidden sizes form a finite set.",
+        "evidence": {
+          "audit_sha256": "418103c05ca20289781d73d2776644e8f70a5cd5d0bb7141d55669f6d33d5252",
+          "owner_pull_request": 1,
+          "proposal_sha256": "585b81057d08eddc4eaff450cded037f0ff59544c33628248f97a2ae92769a9a"
+        },
+        "nonvacuity": "Each cutoff is tested at all greater natural weights, and arbitrarily large forbidden sizes occur. Leastness entails a functioning cutoff as well as minimality.",
+        "preparer": "site-publication-e5fcca21f97346374dcdf62a0664ef70f85d0699",
+        "reviewer": "site-review-2jI33z1XlL0YCd-x2yAxOGGJB0TlndH6yukKu1i-7TI",
+        "source_sha256": "c6cc5810e1b4f6c8a5182772992dd7696d08dbf7bb5623491027e43085820cce",
+        "target_digest": "10480a303ebafb52a10e2f8e3d935fd4e4c39c5a7c5a8f9cda917cc34be96486"
+      },
       "source": {
         "authors": [
           "Koustav Banerjee",
@@ -38,7 +62,7 @@
         "revision": "e5fcca21f97346374dcdf62a0664ef70f85d0699",
         "sha256": "c6cc5810e1b4f6c8a5182772992dd7696d08dbf7bb5623491027e43085820cce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10480a303ebafb52a10e2f8e3d935fd4e4c39c5a7c5a8f9cda917cc34be96486"
     }
   }
